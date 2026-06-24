@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type */
-import { addPlugin, addServerHandler, addServerImportsDir, addServerPlugin, createResolver, defineNuxtModule, installModule } from '@nuxt/kit';
+import { addServerHandler, addServerImportsDir, addServerPlugin, createResolver, defineNuxtModule, installModule } from '@nuxt/kit';
 import { defu } from 'defu';
 import { registerLaioutrApp } from '@laioutr-core/kit';
 import { name, version } from '../package.json';
+import { MODULE_CONFIG_KEY } from './runtime/server/const';
 
 /**
  * The module's options. Laioutr's `frontend-core` injects the project's
@@ -50,7 +51,7 @@ export default defineNuxtModule<ModuleOptions>({
   meta: {
     name,
     version,
-    configKey: name, // configKey must match package name
+    configKey: MODULE_CONFIG_KEY, // == package name; where frontend-core injects laioutrrc config
   },
   defaults: {
     graphqlUrl: 'https://api.jtl-cloud.com/erp/v2/graphql',
@@ -68,10 +69,10 @@ export default defineNuxtModule<ModuleOptions>({
 
     // Private runtime config: holds the JTL connection incl. the OAuth secret.
     // Server-only — never merged into the public config below.
-    nuxt.options.runtimeConfig[name] = defu(nuxt.options.runtimeConfig[name] as Parameters<typeof defu>[0], _options);
+    nuxt.options.runtimeConfig[MODULE_CONFIG_KEY] = defu(nuxt.options.runtimeConfig[MODULE_CONFIG_KEY] as Parameters<typeof defu>[0], _options);
     // Public runtime config: deliberately carries no module options so the
     // client secret cannot leak into the client bundle.
-    nuxt.options.runtimeConfig.public[name] = defu(nuxt.options.runtimeConfig.public[name] as Parameters<typeof defu>[0], {});
+    nuxt.options.runtimeConfig.public[MODULE_CONFIG_KEY] = defu(nuxt.options.runtimeConfig.public[MODULE_CONFIG_KEY] as Parameters<typeof defu>[0], {});
 
     // Expose the server-side JTL client (`useJtlClient`) as a Nitro auto-import
     // for use in server routes and Orchestr handlers.
@@ -103,10 +104,6 @@ export default defineNuxtModule<ModuleOptions>({
       sections: [resolveRuntimeModule('app/sections')],
       blocks: [resolveRuntimeModule('app/blocks')],
     });
-
-    // Keep client-side app plugins tree-shake-safe (none yet — placeholder for
-    // page-type registration once PDP/PLP routing is wired in a follow-up).
-    void addPlugin;
 
     // Install peer-dependency modules only on the prepare step so auto-imports
     // and import aliases resolve.
