@@ -5,9 +5,11 @@ import { registerLaioutrApp } from '@laioutr-core/kit';
 import { name, version } from '../package.json';
 
 /**
- * The options the module adds to nuxt.config.ts. All values are SECRET-bearing
- * connection config for the JTL-Wawi ERP Cloud API and live in the **private**
- * runtime config only — never in the public config / client bundle.
+ * The module's options. Laioutr's `frontend-core` injects the project's
+ * `apps[].config` (from `laioutrrc.json`) here, keyed by the package name. All
+ * values are SECRET-bearing connection config for the JTL-Wawi ERP Cloud API
+ * and live in the **private** runtime config only — never in the public config /
+ * client bundle, never in env files.
  *
  * @see https://developer.jtl-software.com/guides/cloud-apps/using-platform-apis
  */
@@ -22,13 +24,13 @@ export interface ModuleOptions {
    * @default 'https://auth.jtl-cloud.com/oauth2/token'
    */
   tokenUrl: string;
-  /** OAuth2 client id. Inject via `JTL_CLIENT_ID`; never commit it. */
+  /** OAuth2 client id. Provided via the project's `laioutrrc.json` (`apps[].config`). */
   clientId: string;
-  /** OAuth2 client secret. Inject via `JTL_CLIENT_SECRET`; never commit it. */
+  /** OAuth2 client secret. Provided via `laioutrrc.json`; server-only, never committed. */
   clientSecret: string;
   /**
    * Merchant tenant the requests are scoped to (sent as the `X-Tenant-ID`
-   * header). Inject via `JTL_TENANT_ID`.
+   * header). Provided via `laioutrrc.json`.
    */
   tenantId: string;
   /** Optional OAuth2 scope. */

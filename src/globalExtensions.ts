@@ -8,10 +8,10 @@ declare module 'vue' {
 
 declare module '@nuxt/schema' {
   interface PublicRuntimeConfig {
-    ['app-jtl-platform']: RuntimeConfigModulePublic;
+    ['@laioutr/app-jtl-platform']: RuntimeConfigModulePublic;
   }
   interface RuntimeConfig {
-    ['app-jtl-platform']: RuntimeConfigModulePrivate;
+    ['@laioutr/app-jtl-platform']: RuntimeConfigModulePrivate;
   }
 }
 

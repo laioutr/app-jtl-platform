@@ -71,20 +71,33 @@ pnpm dev:prepare
 pnpm dev            # playground at http://localhost:3000
 ```
 
-Configure the JTL connection via env (never commit secrets — see `.env.example`):
+Configure the JTL connection through the **project config** (`laioutrrc.json` →
+`apps[].config`). Laioutr's `frontend-core` injects it into **private** runtime
+config under the package name `@laioutr/app-jtl-platform`. **No env files.**
 
-```bash
-JTL_CLIENT_ID=…
-JTL_CLIENT_SECRET=…
-JTL_TENANT_ID=…
-# JTL_GRAPHQL_URL / JTL_TOKEN_URL / JTL_SCOPE are optional overrides
+```json
+{
+  "apps": [
+    {
+      "name": "@laioutr/app-jtl-platform",
+      "version": "latest",
+      "config": {
+        "clientId": "your-oauth-client-id",
+        "clientSecret": "your-oauth-client-secret",
+        "tenantId": "your-tenant-id"
+      }
+    }
+  ]
+}
 ```
 
-Without these, the connector serves fixtures.
+`laioutrrc.json` carries project secrets and is **not** committed (gitignored).
+Without it, the connector serves fixtures. Fetch a project config for local dev:
 
-> To render a full storefront (page types / sections), fetch a project config
-> first: `npx @laioutr/cli project fetch-rc -p <org>/<project> -s <secret>` and
-> add the `laioutr: { laioutrrc }` block in `playground/nuxt.config.ts`.
+```bash
+npx @laioutr/cli project fetch-rc -p <org>/<project> -s <secret>
+# then add `laioutr: { laioutrrc }` in playground/nuxt.config.ts (see app-actindo)
+```
 
 ## GraphQL types (codegen)
 

@@ -108,7 +108,7 @@ export function createJtlClient(config: JtlClientConfig): JtlClient {
 
   const request = async <T>(document: string, variables?: Record<string, unknown>, operationName?: string): Promise<T> => {
     if (!tokens) {
-      throw new Error('[jtl] client is not configured — provide JTL_CLIENT_ID, JTL_CLIENT_SECRET and JTL_TENANT_ID.');
+      throw new Error('[jtl] client is not configured — set clientId, clientSecret and tenantId in the project config (laioutrrc.json apps[].config).');
     }
 
     let attempt = 0;
