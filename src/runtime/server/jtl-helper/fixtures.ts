@@ -4,10 +4,10 @@
  * tenant; once credentials are configured the queries hit the real GraphQL API
  * and these are never used.
  */
+import type { JtlItemNode } from '../graphql/operations/items';
 import type { ItemsPage, SearchItemsParams } from '../queries/items';
-import type { JtlItemListItem } from '../graphql/types';
 
-export const FIXTURE_ITEMS: JtlItemListItem[] = [
+export const FIXTURE_ITEMS: JtlItemNode[] = [
   {
     id: '0bd7a1f0-0001-4a00-9000-000000000001',
     sku: 'JTL-TS-001',

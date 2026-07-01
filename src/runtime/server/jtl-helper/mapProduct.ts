@@ -1,6 +1,6 @@
 import { $entity } from '#imports';
 import { ProductBase, ProductBrand, ProductDescription, ProductInfo, ProductPrices } from '@laioutr-core/canonical-types/entity/product';
-import type { JtlItemListItem } from '../graphql/types';
+import type { JtlItemNode } from '../graphql/operations/items';
 import { toSlug } from './slug';
 
 /**
@@ -16,9 +16,9 @@ import { toSlug } from './slug';
  *
  * Component bodies are lazy so Orchestr only computes what the frontend requests.
  */
-export const generateProductComponents = (items: JtlItemListItem[], currency: string) => items.map((item) => generateProductComponent(item, currency));
+export const generateProductComponents = (items: JtlItemNode[], currency: string) => items.map((item) => generateProductComponent(item, currency));
 
-const generateProductComponent = (item: JtlItemListItem, currency: string) => {
+const generateProductComponent = (item: JtlItemNode, currency: string) => {
   const name = item.name ?? item.sku;
   const brand = item.manufacturerName ?? undefined;
 

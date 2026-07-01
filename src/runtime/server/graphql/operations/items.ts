@@ -1,4 +1,4 @@
-import type { JtlItemSearchField, JtlItemsConnection } from '../types';
+import type { ItemSearchField, JtlQueryItemsQuery, JtlQueryItemsQueryVariables } from '../generated';
 
 /**
  * Listing / full-text search over JTL items. `searchTerm` + `searchField` drive
@@ -38,13 +38,13 @@ export const QUERY_ITEMS = /* GraphQL */ `
 
 export const QUERY_ITEMS_OPERATION_NAME = 'JtlQueryItems';
 
-export interface QueryItemsVariables {
-  first?: number;
-  after?: string | null;
-  searchTerm?: string | null;
-  searchField?: JtlItemSearchField[];
-}
+/** Variables for {@link QUERY_ITEMS} — generated from the SDL by `pnpm codegen`. */
+export type QueryItemsVariables = JtlQueryItemsQueryVariables;
 
-export interface QueryItemsResult {
-  QueryItems: JtlItemsConnection;
-}
+/** Result of {@link QUERY_ITEMS} — generated from the SDL by `pnpm codegen`. */
+export type QueryItemsResult = JtlQueryItemsQuery;
+
+/** A single item node as selected by {@link QUERY_ITEMS}. */
+export type JtlItemNode = NonNullable<NonNullable<JtlQueryItemsQuery['QueryItems']>['nodes']>[number];
+
+export type { ItemSearchField };

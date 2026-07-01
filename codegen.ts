@@ -6,11 +6,12 @@ import type { CodegenConfig } from '@graphql-codegen/cli';
  * https://developer.jtl-software.com/api-reference/v2.1/graphql-schema.md).
  *
  * This runs fully offline against the local SDL — no JTL credentials required.
- * Output is git-ignored; regenerate with `pnpm codegen` after bumping the SDL.
+ * The output (`src/runtime/server/graphql/generated`) is committed so the repo
+ * type-checks without a codegen step; regenerate with `pnpm codegen` after
+ * bumping the SDL (also run automatically on `prepack`).
  *
- * The hand-written operation typings in `src/runtime/server/graphql/operations`
- * keep the connector type-safe before/without a codegen run; switch the handlers
- * to the generated types here once you generate against a tenant-specific schema.
+ * The connector's operation typings (`src/runtime/server/graphql/operations`)
+ * consume these generated types directly — there are no hand-authored mirrors.
  */
 const config: CodegenConfig = {
   schema: './schema.graphql',

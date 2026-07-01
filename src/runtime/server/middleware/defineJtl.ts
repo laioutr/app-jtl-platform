@@ -1,4 +1,5 @@
 import { defineOrchestr } from '#imports';
+import { name } from '../../../../package.json';
 import { useJtlClient } from '../client/useJtlClient';
 
 /**
@@ -8,8 +9,9 @@ import { useJtlClient } from '../client/useJtlClient';
  */
 export const defineJtl = defineOrchestr
   .meta({
-    app: 'jtl-platform',
+    app: name, // == package.json `name`
     label: 'JTL Platform',
+    logoUrl: '/app-jtl-platform/jtl-logo.svg',
   })
   .extendRequest(async ({ event, clientEnv }) => {
     return {

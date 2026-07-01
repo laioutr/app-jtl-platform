@@ -9,21 +9,20 @@
  * @see https://developer.jtl-software.com/guides/essentials/common-patterns/pagination
  */
 import type { JtlClient } from '../client/jtlClient';
-import { QUERY_ITEMS, QUERY_ITEMS_OPERATION_NAME, type QueryItemsResult, type QueryItemsVariables } from '../graphql/operations/items';
-import type { JtlItemListItem, JtlItemSearchField } from '../graphql/types';
+import { type ItemSearchField, type JtlItemNode, QUERY_ITEMS, QUERY_ITEMS_OPERATION_NAME, type QueryItemsResult, type QueryItemsVariables } from '../graphql/operations/items';
 import { fixtureSearchItems } from '../jtl-helper/fixtures';
 
 export interface SearchItemsParams {
   /** Free-text search term. Empty/undefined → plain listing. */
   searchTerm?: string;
   /** Search fields to match `searchTerm` against. @default ['NAME'] */
-  searchField?: JtlItemSearchField[];
+  searchField?: ItemSearchField[];
   limit: number;
   offset: number;
 }
 
 export interface ItemsPage {
-  items: JtlItemListItem[];
+  items: JtlItemNode[];
   total: number;
 }
 
