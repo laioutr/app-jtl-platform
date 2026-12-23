@@ -3,7 +3,6 @@ import srcModule from '../src/module';
 export default defineNuxtConfig({
   modules: [
     srcModule,
-    '@pinia/nuxt', // shown in devtools
     '@laioutr-core/frontend-core',
     '@laioutr-core/orchestr-devtools',
   ],
